@@ -1,0 +1,249 @@
+:root {
+    --primary-color: #6a0572; 
+    --secondary-color: #d1c4e9; 
+    --accent-color: #ffb74d; 
+    --success-color: #66bb6a; 
+    --danger-color: #ef5350; 
+    --text-color: #333;
+    --light-text-color: #666;
+    --bg-color: #f7f3f7; 
+    --card-bg: #ffffff;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+    box-sizing: border-box;
+    color: var(--text-color);
+}
+
+.container {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 600px;
+    margin-top: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.input-section {
+    display: grid;
+    grid-template-columns: 1fr auto auto; 
+    gap: 10px;
+    margin-bottom: 30px;
+    align-items: center;
+}
+
+#taskInput,
+#dueDateInput,
+#taskCategory {
+    padding: 12px 15px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 8px;
+    font-size: 1em;
+    color: var(--text-color);
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+
+#taskInput {
+    grid-column: 1 / 4; 
+}
+
+#dueDateInput,
+#taskCategory {
+    flex: 1; 
+    min-width: 120px;
+}
+
+#taskInput:focus,
+#dueDateInput:focus,
+#taskCategory:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(106, 5, 114, 0.2);
+}
+
+#addTaskBtn {
+    grid-column: 1 / 4; 
+    padding: 12px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#addTaskBtn:hover {
+    background-color: #8a0695; 
+    transform: translateY(-1px);
+}
+
+#addTaskBtn:active {
+    transform: translateY(0);
+}
+
+#taskList {
+    list-style: none;
+    padding: 0;
+}
+
+#taskList li {
+    background: var(--card-bg);
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    border-left: 5px solid var(--secondary-color); 
+}
+
+.task-category-work { border-left-color: #ffc107;  }
+.task-category-study { border-left-color: #2196f3;  }
+.task-category-personal { border-left-color: #e91e63;  }
+.task-category-health { border-left-color: #4caf50;  }
+.task-category-general { border-left-color: var(--secondary-color); }
+
+
+.task-icon {
+    font-size: 1.5em;
+    color: var(--primary-color);
+    min-width: 30px;
+    text-align: center;
+}
+
+.task-content {
+    flex-grow: 1;
+}
+
+.task-content h3 {
+    margin: 0;
+    font-size: 1.1em;
+    color: var(--text-color);
+}
+
+.task-content p {
+    margin: 5px 0 0;
+    font-size: 0.85em;
+    color: var(--light-text-color);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.check-btn,
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    padding: 5px;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.check-btn {
+    color: var(--secondary-color);
+}
+
+.check-btn:hover {
+    background-color: rgba(106, 5, 114, 0.1);
+    color: var(--primary-color);
+}
+
+.delete-btn {
+    color: var(--danger-color);
+}
+
+.delete-btn:hover {
+    background-color: rgba(239, 83, 80, 0.1);
+}
+
+#taskList li.completed {
+    background-color: #f9f9f9;
+    opacity: 0.7;
+    border-left-color: var(--success-color);
+}
+
+#taskList li.completed .task-content h3 {
+    text-decoration: line-through;
+    color: var(--light-text-color);
+}
+
+#taskList li.completed .task-content p {
+    text-decoration: line-through;
+    color: #b0b0b0;
+}
+
+#taskList li.completed .check-btn {
+    color: var(--success-color);
+}
+
+@media (max-width: 500px) {
+    .input-section {
+        grid-template-columns: 1fr; 
+    }
+    #taskInput,
+    #dueDateInput,
+    #taskCategory,
+    #addTaskBtn {
+        grid-column: 1 / 2;
+    }
+    .container {
+        padding: 20px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    #taskList li {
+        flex-wrap: wrap; 
+        justify-content: space-between;
+        padding: 12px 15px;
+    }
+    .task-content {
+        width: calc(100% - 60px);
+    }
+    .task-actions {
+        order: 3; 
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+}
